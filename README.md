@@ -9,7 +9,7 @@ Students miss deadlines because college notices are scattered across PDFs, scann
 | | |
 |---|---|
 | **Dashboard** | KPIs (notices processed, upcoming deadlines, urgent notices, pending tasks), deadline radar, category chart, upcoming and recent lists |
-| **AI Notice Analyzer** | Upload a PDF (text or scanned), PNG/JPG photo or TXT, or paste text. Extraction uses PyMuPDF, with a Llama vision model for OCR. Llama 3.3 70B on Groq returns structured JSON |
+| **AI Notice Analyzer** | Upload a PDF (text or scanned), PNG/JPG photo or TXT, or paste text. Extraction uses PyMuPDF, with a Qwen vision model for OCR. GPT-OSS 120B on Groq returns structured JSON |
 | **Hallucination guard** | The JSON is validated against a fixed schema. **Every date is checked against the source text, and any date that isn't written in the notice is removed** (a warning is shown) |
 | **AI Assistant** | Ask questions across all notices or one notice. Uses sentence chunking and TF-IDF retrieval (word and char n-grams). Answers are grounded and cite their sources, and the assistant says when the answer isn't in your notices |
 | **Task Manager** | Tasks are created automatically from action items. Includes deadlines, priority, overdue/this-week grouping, completion tracking and custom tasks |
@@ -19,7 +19,7 @@ Students miss deadlines because college notices are scattered across PDFs, scann
 **Without an API key** the app still works. Demo data is browsable. Uploads are processed by a transparent **rule-based** extractor, labelled *Rule-based* and never presented as AI. The assistant shows the most relevant passages instead of a generated answer.
 
 ## Tech stack
-Python · Streamlit · custom CSS · Groq (Llama 3.3 70B, Llama 4 Scout vision) · PyMuPDF · scikit-learn · SQLite · Plotly · python-dotenv
+Python · Streamlit · custom CSS · Groq (GPT-OSS 120B, Qwen 3.8 vision, auto-fallback between models) · PyMuPDF · scikit-learn · SQLite · Plotly · python-dotenv
 
 ## Run locally
 ```bash

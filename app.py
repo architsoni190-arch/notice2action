@@ -210,11 +210,11 @@ def page_analyze():
     md("""<div class="steps">
         <div class="step"><div class="n">1</div><div class="x"><b>Upload</b>PDF, image or text</div></div>
         <div class="step"><div class="n">2</div><div class="x"><b>Extract</b>PyMuPDF / vision OCR</div></div>
-        <div class="step"><div class="n">3</div><div class="x"><b>Analyze</b>Llama via Groq → JSON</div></div>
+        <div class="step"><div class="n">3</div><div class="x"><b>Analyze</b>LLM via Groq → JSON</div></div>
         <div class="step"><div class="n">4</div><div class="x"><b>Act</b>Tasks & deadlines saved</div></div></div>""")
     if not AI_ON:
         md('<div class="info">ℹ️ <b>Live AI is not configured.</b> Uploads will be processed with a transparent rule-based extractor and '
-           'labelled <b>Rule-based</b>. Add <code>GROQ_API_KEY</code> (see Settings) to enable real Llama analysis. '
+           'labelled <b>Rule-based</b>. Add <code>GROQ_API_KEY</code> (see Settings) to enable real AI analysis. '
            'Image OCR also requires the API key.</div>')
 
     t1, t2, t3 = st.tabs(["Upload file", "Paste text", "Try a sample notice"])
@@ -512,8 +512,8 @@ def page_settings():
             st.rerun()
 
     md(f"""<div class="card"><h4>{ui.icon("list", 16, "#60A5FA")} How it works</h4><ul class="clean">
-        <li><b>Extraction</b> — PyMuPDF reads PDF text layers; scanned PDFs & photos are transcribed by a Llama vision model.</li>
-        <li><b>Analysis</b> — Llama (via Groq) returns strict JSON: title, category, summary, dates, deadline, eligibility, documents, venue, instructions, action items, priority.</li>
+        <li><b>Extraction</b> — PyMuPDF reads PDF text layers; scanned PDFs & photos are transcribed by a Qwen vision model on Groq.</li>
+        <li><b>Analysis</b> — GPT-OSS 120B (via Groq) returns strict JSON: title, category, summary, dates, deadline, eligibility, documents, venue, instructions, action items, priority.</li>
         <li><b>Validation</b> — the JSON is normalised to a fixed schema and every date is checked against the source text; any date not written in the notice is removed.</li>
         <li><b>Assistant</b> — notices are chunked by sentence and indexed with TF-IDF (word + character n-grams); top passages are sent to the LLM with instructions to answer only from them and cite sources.</li>
         <li><b>Storage</b> — notices and tasks persist in SQLite.</li></ul></div>""")

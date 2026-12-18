@@ -1,4 +1,4 @@
-"""LLM layer (Groq + Llama): notice analysis, grounded Q&A, vision OCR.
+"""LLM layer (Groq LLMs): notice analysis, grounded Q&A, vision OCR.
 
 Also contains a clearly-labelled heuristic analyzer used only when no API key is configured.
 """
@@ -16,8 +16,9 @@ CATEGORIES = ["Placement", "Internship", "Scholarship", "Examination", "Fees",
               "Event", "Workshop", "Academic", "Hostel", "General"]
 PRIORITIES = ["High", "Medium", "Low"]
 
-TEXT_MODELS = ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"]
-VISION_MODELS = ["meta-llama/llama-4-scout-17b-16e-instruct", "meta-llama/llama-4-maverick-17b-128e-instruct"]
+# Groq retired its Llama 3.x / Llama 4 chat models; these are the current production models.
+TEXT_MODELS = ["openai/gpt-oss-120b", "qwen/qwen3.8-27b", "openai/gpt-oss-20b"]
+VISION_MODELS = ["qwen/qwen3.8-27b"]
 MAX_INPUT_CHARS = 14000
 
 
@@ -66,8 +67,14 @@ def _chat(messages, kind="text", json_mode=False, temperature=0.1, max_tokens=18
             kwargs = dict(model=model, messages=messages, temperature=temperature, max_tokens=max_tokens)
             if json_mode:
                 kwargs["response_format"] = {"type": "json_object"}
+            if model.startswith("openai/gpt-oss"):
+                kwargs["reasoning_effort"] = "low"
+                kwargs["max_tokens"] = max_tokens + 1500  # room for reasoning tokens
+            elif model.startswith("qwen/"):
+                kwargs["reasoning_format"] = "hidden"
             resp = client.chat.completions.create(**kwargs)
-            return resp.choices[0].message.content or ""
+            out = resp.choices[0].message.content or ""
+            return re.sub(r"[\u200b-\u200d\u2060\ufeff]", "", out)
         except Exception as e:  # noqa: BLE001
             msg = str(e).lower()
             last_err = e
